@@ -78,4 +78,17 @@ curl --fail http://127.0.0.1:18311/api/auth/login \
 
 本地开发使用 Python 3.11.2，容器构建时验证补丁版本。安装 `backend/requirements.txt` 并设置 `DATABASE_URL`、`REDIS_URL`、`JWT_SECRET` 后，在 `backend/` 执行 `uvicorn src.app:app` 及 `python -m src.worker`。也可以直接通过 Compose 验证完整工作流。
 
+## 两单并发领样回读（拼接工位）
+
+审批放行后，拼接工位对同一批 `xianyue-paperfold-S12.csv` 执行两单并发领料：每单报两个不同模板系列、各领一张拟合样，试拼用坏；沿用获批参数（`xi=0.07`、门槛 `holdout_supported_share >= 0.70`），把已领与拟领样片一并移出原拟合组重分群，要求每对仍同族且原留样归族率达标才发；原配法联合不合格则重配，无法两单都发时按登记先后发合格单；已领样不换、同一纸样只发一次、重试不重复扣片。
+
+该班次计算已作为纯领域引擎落地：`backend/src/domain/pickup.py`（重分群、联合校验、确定性重配、登记优先兜底、幂等台账）、`backend/scripts/pickup_readback.py`（回读生成）与 `backend/tests/test_pickup.py`（9 项测试）。场景登记、按单回读报告（Markdown/JSON/CSV）和复现说明在 [`pickup/`](pickup/README.md)。离线复跑：
+
+```bash
+python3 backend/scripts/pickup_readback.py
+PYTHONPATH=backend python3 -m pytest backend/tests/test_pickup.py -q
+```
+
+本轮确定性结论：LY-20261202-01 发 `xy-fold-001`（已领锁定，F3）+ `xy-fold-104`（重配，F3）；LY-20261202-02 发 `xy-fold-008`（重配，F1）+ `xy-fold-009`（已领锁定，F1）；重分群原留样归族率 1.0000，台账 4 片各扣一次、重试零重复扣片。
+
 License: MIT

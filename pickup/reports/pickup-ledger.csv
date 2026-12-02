@@ -1,0 +1,14 @@
+seq,at,request_key,order_id,series,piece_id,kind,deducted,detail
+1,2026-12-02T08:40:05+08:00,LY-20261202-01:XY-1:collect,LY-20261202-01,XY-1,xy-fold-001,prior_collection,True,已领样：前期领料已扣片，本轮锁定不换
+2,,LY-20261202-01:XY-1:collect,LY-20261202-01,XY-1,xy-fold-001,retry_replay,False,同一领样请求重试：回读原配片，不重复扣片
+3,,LY-20261202-01:XY-1:collect,LY-20261202-01,XY-1,xy-fold-001,retry_replay,False,同一领样请求重试：回读原配片，不重复扣片
+4,2026-12-02T08:42:05+08:00,LY-20261202-01:XY-2:pick,LY-20261202-01,XY-2,xy-fold-104,issued,True,重配合格后发片并扣片
+5,,LY-20261202-01:XY-2:pick,LY-20261202-01,XY-2,xy-fold-104,retry_replay,False,同一领样请求重试：回读原配片，不重复扣片
+6,,LY-20261202-01:XY-2:pick,LY-20261202-01,XY-2,xy-fold-104,retry_replay,False,同一领样请求重试：回读原配片，不重复扣片
+7,2026-12-02T08:42:05+08:00,LY-20261202-02:XY-2:pick,LY-20261202-02,XY-2,xy-fold-008,issued,True,重配合格后发片并扣片
+8,,LY-20261202-02:XY-2:pick,LY-20261202-02,XY-2,xy-fold-008,retry_replay,False,同一领样请求重试：回读原配片，不重复扣片
+9,,LY-20261202-02:XY-2:pick,LY-20261202-02,XY-2,xy-fold-008,retry_replay,False,同一领样请求重试：回读原配片，不重复扣片
+10,2026-12-02T08:40:07+08:00,LY-20261202-02:XY-3:collect,LY-20261202-02,XY-3,xy-fold-009,prior_collection,True,已领样：前期领料已扣片，本轮锁定不换
+11,,LY-20261202-02:XY-3:collect,LY-20261202-02,XY-3,xy-fold-009,retry_replay,False,同一领样请求重试：回读原配片，不重复扣片
+12,,LY-20261202-02:XY-3:collect,LY-20261202-02,XY-3,xy-fold-009,retry_replay,False,同一领样请求重试：回读原配片，不重复扣片
+13,2026-12-02T08:43:10+08:00,LY-20261202-01:XY-2:stale-original-008,LY-20261202-01,XY-2,xy-fold-008,duplicate_rejected,False,同一张纸样只发一次；已由 LY-20261202-02:XY-2:pick 扣片

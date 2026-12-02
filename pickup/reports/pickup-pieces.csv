@@ -1,0 +1,5 @@
+order_id,sequence,registered_at,template_series_requested,slot_role,in_original_fit_group,request_key,piece_id,piece_template_series,fold_family_after_recluster,same_family_pair,support_ratio,family_radius,family_exemplar_id,span_mm,collapsed_mm,arc_after_open_mm,edge_offset_mm
+LY-20261202-01,1,2026-12-02T08:40:05+08:00,XY-1,already_collected,yes,LY-20261202-01:XY-1:collect,xy-fold-001,XY-1,F3,F3,0.308589,0.596055,xy-fold-067,394.341,103.69,621.897,5.076
+LY-20261202-01,1,2026-12-02T08:40:05+08:00,XY-2,newly_issued,yes,LY-20261202-01:XY-2:pick,xy-fold-104,XY-2,F3,F3,0.196277,0.596055,xy-fold-067,374.307,89.044,594.461,5.083
+LY-20261202-02,2,2026-12-02T08:40:07+08:00,XY-2,newly_issued,yes,LY-20261202-02:XY-2:pick,xy-fold-008,XY-2,F1,F1,0.118276,0.116547,xy-fold-032,209.364,19.933,237.974,1.501
+LY-20261202-02,2,2026-12-02T08:40:07+08:00,XY-3,already_collected,yes,LY-20261202-02:XY-3:collect,xy-fold-009,XY-3,F1,F1,0.515158,0.116547,xy-fold-032,202.306,18.137,240.64,1.304

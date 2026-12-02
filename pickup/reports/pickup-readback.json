@@ -1,0 +1,3508 @@
+{
+  "generated_at_utc": "2026-12-02T05:44:14.157765+00:00",
+  "fidelity_check": {
+    "approved_holdout_share": 1.0,
+    "recluster_holdout_share": 1.0,
+    "family_assignment_identical": true,
+    "metric_identical": true,
+    "passed": true
+  },
+  "ledger_drill": {
+    "drill": {
+      "retry_calls_per_key": 2,
+      "retry_at_base": "2026-12-02T08:42:0",
+      "new_pick_keys": {
+        "LY-20261202-01:XY-2": "LY-20261202-01:XY-2:pick",
+        "LY-20261202-02:XY-2": "LY-20261202-02:XY-2:pick"
+      },
+      "stale_duplicate_claim": {
+        "request_key": "LY-20261202-01:XY-2:stale-original-008",
+        "order_id": "LY-20261202-01",
+        "series": "XY-2",
+        "piece_id": "xy-fold-008",
+        "at": "2026-12-02T08:43:10+08:00",
+        "expect": "rejected_piece_already_issued"
+      }
+    },
+    "retry_trace": [
+      {
+        "request_key": "LY-20261202-01:XY-1:collect",
+        "attempt": 1,
+        "returned_piece_id": "xy-fold-001",
+        "same_piece": true
+      },
+      {
+        "request_key": "LY-20261202-01:XY-1:collect",
+        "attempt": 2,
+        "returned_piece_id": "xy-fold-001",
+        "same_piece": true
+      },
+      {
+        "request_key": "LY-20261202-01:XY-2:pick",
+        "attempt": 1,
+        "returned_piece_id": "xy-fold-104",
+        "same_piece": true
+      },
+      {
+        "request_key": "LY-20261202-01:XY-2:pick",
+        "attempt": 2,
+        "returned_piece_id": "xy-fold-104",
+        "same_piece": true
+      },
+      {
+        "request_key": "LY-20261202-02:XY-2:pick",
+        "attempt": 1,
+        "returned_piece_id": "xy-fold-008",
+        "same_piece": true
+      },
+      {
+        "request_key": "LY-20261202-02:XY-2:pick",
+        "attempt": 2,
+        "returned_piece_id": "xy-fold-008",
+        "same_piece": true
+      },
+      {
+        "request_key": "LY-20261202-02:XY-3:collect",
+        "attempt": 1,
+        "returned_piece_id": "xy-fold-009",
+        "same_piece": true
+      },
+      {
+        "request_key": "LY-20261202-02:XY-3:collect",
+        "attempt": 2,
+        "returned_piece_id": "xy-fold-009",
+        "same_piece": true
+      }
+    ],
+    "stale_duplicate_claim": {
+      "attempted": true,
+      "request_key": "LY-20261202-01:XY-2:stale-original-008",
+      "piece_id": "xy-fold-008",
+      "order_id": "LY-20261202-01",
+      "series": "XY-2",
+      "at": "2026-12-02T08:43:10+08:00",
+      "rejected": true,
+      "error": "xy-fold-008 already issued by LY-20261202-02:XY-2:pick"
+    },
+    "checks": [
+      {
+        "check": "retry:LY-20261202-01:XY-1:collect#1",
+        "passed": true
+      },
+      {
+        "check": "retry:LY-20261202-01:XY-1:collect#2",
+        "passed": true
+      },
+      {
+        "check": "retry:LY-20261202-01:XY-2:pick#1",
+        "passed": true
+      },
+      {
+        "check": "retry:LY-20261202-01:XY-2:pick#2",
+        "passed": true
+      },
+      {
+        "check": "retry:LY-20261202-02:XY-2:pick#1",
+        "passed": true
+      },
+      {
+        "check": "retry:LY-20261202-02:XY-2:pick#2",
+        "passed": true
+      },
+      {
+        "check": "retry:LY-20261202-02:XY-3:collect#1",
+        "passed": true
+      },
+      {
+        "check": "retry:LY-20261202-02:XY-3:collect#2",
+        "passed": true
+      },
+      {
+        "check": "stale_duplicate_claim_rejected",
+        "passed": true
+      },
+      {
+        "check": "distinct_pieces_deducted==issued_slots",
+        "passed": true
+      },
+      {
+        "check": "no_deduction_on_retry",
+        "passed": true
+      },
+      {
+        "check": "all_retries_return_same_piece",
+        "passed": true
+      },
+      {
+        "check": "stale_duplicate_claim_rejected",
+        "passed": true
+      }
+    ],
+    "all_checks_passed": true,
+    "ledger": {
+      "deducted_piece_ids": [
+        "xy-fold-001",
+        "xy-fold-008",
+        "xy-fold-009",
+        "xy-fold-104"
+      ],
+      "distinct_pieces_deducted": 4,
+      "deduction_events": 4,
+      "request_keys_seen": 4,
+      "event_counts": {
+        "prior_collection": 2,
+        "retry_replay": 8,
+        "issued": 2,
+        "duplicate_rejected": 1
+      },
+      "events": [
+        {
+          "seq": 1,
+          "at": "2026-12-02T08:40:05+08:00",
+          "request_key": "LY-20261202-01:XY-1:collect",
+          "order_id": "LY-20261202-01",
+          "series": "XY-1",
+          "piece_id": "xy-fold-001",
+          "kind": "prior_collection",
+          "deducted": true,
+          "detail": "已领样：前期领料已扣片，本轮锁定不换"
+        },
+        {
+          "seq": 2,
+          "at": null,
+          "request_key": "LY-20261202-01:XY-1:collect",
+          "order_id": "LY-20261202-01",
+          "series": "XY-1",
+          "piece_id": "xy-fold-001",
+          "kind": "retry_replay",
+          "deducted": false,
+          "detail": "同一领样请求重试：回读原配片，不重复扣片"
+        },
+        {
+          "seq": 3,
+          "at": null,
+          "request_key": "LY-20261202-01:XY-1:collect",
+          "order_id": "LY-20261202-01",
+          "series": "XY-1",
+          "piece_id": "xy-fold-001",
+          "kind": "retry_replay",
+          "deducted": false,
+          "detail": "同一领样请求重试：回读原配片，不重复扣片"
+        },
+        {
+          "seq": 4,
+          "at": "2026-12-02T08:42:05+08:00",
+          "request_key": "LY-20261202-01:XY-2:pick",
+          "order_id": "LY-20261202-01",
+          "series": "XY-2",
+          "piece_id": "xy-fold-104",
+          "kind": "issued",
+          "deducted": true,
+          "detail": "重配合格后发片并扣片"
+        },
+        {
+          "seq": 5,
+          "at": null,
+          "request_key": "LY-20261202-01:XY-2:pick",
+          "order_id": "LY-20261202-01",
+          "series": "XY-2",
+          "piece_id": "xy-fold-104",
+          "kind": "retry_replay",
+          "deducted": false,
+          "detail": "同一领样请求重试：回读原配片，不重复扣片"
+        },
+        {
+          "seq": 6,
+          "at": null,
+          "request_key": "LY-20261202-01:XY-2:pick",
+          "order_id": "LY-20261202-01",
+          "series": "XY-2",
+          "piece_id": "xy-fold-104",
+          "kind": "retry_replay",
+          "deducted": false,
+          "detail": "同一领样请求重试：回读原配片，不重复扣片"
+        },
+        {
+          "seq": 7,
+          "at": "2026-12-02T08:42:05+08:00",
+          "request_key": "LY-20261202-02:XY-2:pick",
+          "order_id": "LY-20261202-02",
+          "series": "XY-2",
+          "piece_id": "xy-fold-008",
+          "kind": "issued",
+          "deducted": true,
+          "detail": "重配合格后发片并扣片"
+        },
+        {
+          "seq": 8,
+          "at": null,
+          "request_key": "LY-20261202-02:XY-2:pick",
+          "order_id": "LY-20261202-02",
+          "series": "XY-2",
+          "piece_id": "xy-fold-008",
+          "kind": "retry_replay",
+          "deducted": false,
+          "detail": "同一领样请求重试：回读原配片，不重复扣片"
+        },
+        {
+          "seq": 9,
+          "at": null,
+          "request_key": "LY-20261202-02:XY-2:pick",
+          "order_id": "LY-20261202-02",
+          "series": "XY-2",
+          "piece_id": "xy-fold-008",
+          "kind": "retry_replay",
+          "deducted": false,
+          "detail": "同一领样请求重试：回读原配片，不重复扣片"
+        },
+        {
+          "seq": 10,
+          "at": "2026-12-02T08:40:07+08:00",
+          "request_key": "LY-20261202-02:XY-3:collect",
+          "order_id": "LY-20261202-02",
+          "series": "XY-3",
+          "piece_id": "xy-fold-009",
+          "kind": "prior_collection",
+          "deducted": true,
+          "detail": "已领样：前期领料已扣片，本轮锁定不换"
+        },
+        {
+          "seq": 11,
+          "at": null,
+          "request_key": "LY-20261202-02:XY-3:collect",
+          "order_id": "LY-20261202-02",
+          "series": "XY-3",
+          "piece_id": "xy-fold-009",
+          "kind": "retry_replay",
+          "deducted": false,
+          "detail": "同一领样请求重试：回读原配片，不重复扣片"
+        },
+        {
+          "seq": 12,
+          "at": null,
+          "request_key": "LY-20261202-02:XY-3:collect",
+          "order_id": "LY-20261202-02",
+          "series": "XY-3",
+          "piece_id": "xy-fold-009",
+          "kind": "retry_replay",
+          "deducted": false,
+          "detail": "同一领样请求重试：回读原配片，不重复扣片"
+        },
+        {
+          "seq": 13,
+          "at": "2026-12-02T08:43:10+08:00",
+          "request_key": "LY-20261202-01:XY-2:stale-original-008",
+          "order_id": "LY-20261202-01",
+          "series": "XY-2",
+          "piece_id": "xy-fold-008",
+          "kind": "duplicate_rejected",
+          "deducted": false,
+          "detail": "同一张纸样只发一次；已由 LY-20261202-02:XY-2:pick 扣片"
+        }
+      ]
+    }
+  },
+  "readback": {
+    "schema": "xianyue-paperfold-pickup-readback/v1",
+    "batch_file": "xianyue-paperfold-S12.csv",
+    "dataset_sha256": "a0971042fafb5e7385edcec5fdb0ca126a41b9b0cbb641b7a0bedfe18fed8cee",
+    "row_count": 180,
+    "approved_parameters": {
+      "xi": 0.07,
+      "pydantic_default_xi": 0.07
+    },
+    "candidate_scope": "original_fit_group",
+    "gate": {
+      "metric": "holdout_supported_share",
+      "threshold": 0.7,
+      "approved_baseline_observed": 1.0,
+      "baseline_metrics": {
+        "holdout_supported_share": 1.0,
+        "optics_fit_noise_share": 0.034722,
+        "extracted_families": 3
+      },
+      "baseline_handoff": {
+        "metric": "holdout_supported_share",
+        "operator": ">=",
+        "threshold": 0.7,
+        "success_action": "release_paperfold_rack_plan",
+        "fallback_action": "recheck_paperfold_geometry",
+        "observed": 1.0,
+        "eligible": true,
+        "action": "release_paperfold_rack_plan",
+        "review_ids": [
+          "xy-fold-029",
+          "xy-fold-062",
+          "xy-fold-095",
+          "xy-fold-128",
+          "xy-fold-161"
+        ]
+      },
+      "baseline_families": [
+        {
+          "fold_family": "F1",
+          "fit_members": 57,
+          "radius": 0.115616,
+          "exemplar_id": "xy-fold-032",
+          "span_median_mm": 209.589
+        },
+        {
+          "fold_family": "F2",
+          "fit_members": 36,
+          "radius": 0.301877,
+          "exemplar_id": "xy-fold-157",
+          "span_median_mm": 281.3995
+        },
+        {
+          "fold_family": "F3",
+          "fit_members": 46,
+          "radius": 0.559819,
+          "exemplar_id": "xy-fold-067",
+          "span_median_mm": 395.47
+        }
+      ]
+    },
+    "registration": [
+      {
+        "order_id": "LY-20261202-01",
+        "sequence": 1,
+        "registered_at": "2026-12-02T08:40:05+08:00"
+      },
+      {
+        "order_id": "LY-20261202-02",
+        "sequence": 2,
+        "registered_at": "2026-12-02T08:40:07+08:00"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "LY-20261202-01",
+        "sequence": 1,
+        "registered_at": "2026-12-02T08:40:05+08:00",
+        "series_pair": [
+          "XY-1",
+          "XY-2"
+        ],
+        "original_picks": {
+          "XY-1": "xy-fold-001",
+          "XY-2": "xy-fold-008"
+        },
+        "already_collected": {
+          "XY-1": "xy-fold-001"
+        }
+      },
+      {
+        "order_id": "LY-20261202-02",
+        "sequence": 2,
+        "registered_at": "2026-12-02T08:40:07+08:00",
+        "series_pair": [
+          "XY-2",
+          "XY-3"
+        ],
+        "original_picks": {
+          "XY-2": "xy-fold-008",
+          "XY-3": "xy-fold-009"
+        },
+        "already_collected": {
+          "XY-3": "xy-fold-009"
+        }
+      }
+    ],
+    "original_configuration": {
+      "assignment": {
+        "LY-20261202-01": {
+          "XY-1": "xy-fold-001",
+          "XY-2": "xy-fold-008"
+        },
+        "LY-20261202-02": {
+          "XY-2": "xy-fold-008",
+          "XY-3": "xy-fold-009"
+        }
+      },
+      "qualified": false,
+      "reasons": [
+        "duplicate_paper_pattern:xy-fold-008",
+        "LY-20261202-01 pair not same family: F3 / F1"
+      ],
+      "gate_observed": 1.0,
+      "pair_checks": [
+        {
+          "order_id": "LY-20261202-01",
+          "series_pair": [
+            "XY-1",
+            "XY-2"
+          ],
+          "pieces": [
+            {
+              "series": "XY-1",
+              "piece_id": "xy-fold-001",
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.315955,
+              "support_ratio_raw": 0.3159553215970626
+            },
+            {
+              "series": "XY-2",
+              "piece_id": "xy-fold-008",
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.116118,
+              "support_ratio_raw": 0.11611773894051589
+            }
+          ],
+          "family_a": "F3",
+          "family_b": "F1",
+          "same_family": false
+        },
+        {
+          "order_id": "LY-20261202-02",
+          "series_pair": [
+            "XY-2",
+            "XY-3"
+          ],
+          "pieces": [
+            {
+              "series": "XY-2",
+              "piece_id": "xy-fold-008",
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.116118,
+              "support_ratio_raw": 0.11611773894051589
+            },
+            {
+              "series": "XY-3",
+              "piece_id": "xy-fold-009",
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.515315,
+              "support_ratio_raw": 0.5153148309573483
+            }
+          ],
+          "family_a": "F1",
+          "family_b": "F1",
+          "same_family": true
+        }
+      ],
+      "recluster": {
+        "rule_version": "pickup-recluster-v1",
+        "xi": 0.07,
+        "seed": 21663,
+        "min_neighbors": 7,
+        "reachability_ceiling": 0.85,
+        "removed_ids": [
+          "xy-fold-001",
+          "xy-fold-008",
+          "xy-fold-009"
+        ],
+        "reference_rows": 144,
+        "reference_ids": [
+          "xy-fold-097",
+          "xy-fold-033",
+          "xy-fold-110",
+          "xy-fold-167",
+          "xy-fold-042",
+          "xy-fold-101",
+          "xy-fold-119",
+          "xy-fold-051",
+          "xy-fold-155",
+          "xy-fold-135",
+          "xy-fold-088",
+          "xy-fold-062",
+          "xy-fold-096",
+          "xy-fold-044",
+          "xy-fold-173",
+          "xy-fold-040",
+          "xy-fold-052",
+          "xy-fold-054",
+          "xy-fold-003",
+          "xy-fold-171",
+          "xy-fold-111",
+          "xy-fold-143",
+          "xy-fold-144",
+          "xy-fold-152",
+          "xy-fold-085",
+          "xy-fold-131",
+          "xy-fold-026",
+          "xy-fold-176",
+          "xy-fold-013",
+          "xy-fold-150",
+          "xy-fold-147",
+          "xy-fold-021",
+          "xy-fold-009",
+          "xy-fold-093",
+          "xy-fold-012",
+          "xy-fold-069",
+          "xy-fold-151",
+          "xy-fold-074",
+          "xy-fold-047",
+          "xy-fold-154",
+          "xy-fold-075",
+          "xy-fold-024",
+          "xy-fold-162",
+          "xy-fold-180",
+          "xy-fold-104",
+          "xy-fold-127",
+          "xy-fold-091",
+          "xy-fold-030",
+          "xy-fold-130",
+          "xy-fold-166",
+          "xy-fold-103",
+          "xy-fold-059",
+          "xy-fold-118",
+          "xy-fold-102",
+          "xy-fold-161",
+          "xy-fold-039",
+          "xy-fold-028",
+          "xy-fold-023",
+          "xy-fold-124",
+          "xy-fold-114",
+          "xy-fold-070",
+          "xy-fold-134",
+          "xy-fold-179",
+          "xy-fold-115",
+          "xy-fold-006",
+          "xy-fold-177",
+          "xy-fold-034",
+          "xy-fold-153",
+          "xy-fold-008",
+          "xy-fold-086",
+          "xy-fold-099",
+          "xy-fold-169",
+          "xy-fold-076",
+          "xy-fold-080",
+          "xy-fold-165",
+          "xy-fold-121",
+          "xy-fold-011",
+          "xy-fold-116",
+          "xy-fold-132",
+          "xy-fold-107",
+          "xy-fold-018",
+          "xy-fold-125",
+          "xy-fold-083",
+          "xy-fold-113",
+          "xy-fold-136",
+          "xy-fold-164",
+          "xy-fold-007",
+          "xy-fold-146",
+          "xy-fold-158",
+          "xy-fold-045",
+          "xy-fold-066",
+          "xy-fold-123",
+          "xy-fold-019",
+          "xy-fold-057",
+          "xy-fold-128",
+          "xy-fold-031",
+          "xy-fold-170",
+          "xy-fold-105",
+          "xy-fold-157",
+          "xy-fold-137",
+          "xy-fold-041",
+          "xy-fold-038",
+          "xy-fold-043",
+          "xy-fold-156",
+          "xy-fold-014",
+          "xy-fold-050",
+          "xy-fold-055",
+          "xy-fold-067",
+          "xy-fold-172",
+          "xy-fold-035",
+          "xy-fold-145",
+          "xy-fold-017",
+          "xy-fold-112",
+          "xy-fold-090",
+          "xy-fold-010",
+          "xy-fold-094",
+          "xy-fold-029",
+          "xy-fold-133",
+          "xy-fold-126",
+          "xy-fold-108",
+          "xy-fold-087",
+          "xy-fold-174",
+          "xy-fold-140",
+          "xy-fold-073",
+          "xy-fold-064",
+          "xy-fold-159",
+          "xy-fold-027",
+          "xy-fold-117",
+          "xy-fold-095",
+          "xy-fold-016",
+          "xy-fold-053",
+          "xy-fold-061",
+          "xy-fold-022",
+          "xy-fold-082",
+          "xy-fold-032",
+          "xy-fold-020",
+          "xy-fold-138",
+          "xy-fold-001",
+          "xy-fold-078",
+          "xy-fold-175",
+          "xy-fold-178",
+          "xy-fold-037",
+          "xy-fold-106",
+          "xy-fold-109"
+        ],
+        "fit_rows_after_removal": 141,
+        "fit_ids_after_removal": [
+          "xy-fold-097",
+          "xy-fold-033",
+          "xy-fold-110",
+          "xy-fold-167",
+          "xy-fold-042",
+          "xy-fold-101",
+          "xy-fold-119",
+          "xy-fold-051",
+          "xy-fold-155",
+          "xy-fold-135",
+          "xy-fold-088",
+          "xy-fold-062",
+          "xy-fold-096",
+          "xy-fold-044",
+          "xy-fold-173",
+          "xy-fold-040",
+          "xy-fold-052",
+          "xy-fold-054",
+          "xy-fold-003",
+          "xy-fold-171",
+          "xy-fold-111",
+          "xy-fold-143",
+          "xy-fold-144",
+          "xy-fold-152",
+          "xy-fold-085",
+          "xy-fold-131",
+          "xy-fold-026",
+          "xy-fold-176",
+          "xy-fold-013",
+          "xy-fold-150",
+          "xy-fold-147",
+          "xy-fold-021",
+          "xy-fold-093",
+          "xy-fold-012",
+          "xy-fold-069",
+          "xy-fold-151",
+          "xy-fold-074",
+          "xy-fold-047",
+          "xy-fold-154",
+          "xy-fold-075",
+          "xy-fold-024",
+          "xy-fold-162",
+          "xy-fold-180",
+          "xy-fold-104",
+          "xy-fold-127",
+          "xy-fold-091",
+          "xy-fold-030",
+          "xy-fold-130",
+          "xy-fold-166",
+          "xy-fold-103",
+          "xy-fold-059",
+          "xy-fold-118",
+          "xy-fold-102",
+          "xy-fold-161",
+          "xy-fold-039",
+          "xy-fold-028",
+          "xy-fold-023",
+          "xy-fold-124",
+          "xy-fold-114",
+          "xy-fold-070",
+          "xy-fold-134",
+          "xy-fold-179",
+          "xy-fold-115",
+          "xy-fold-006",
+          "xy-fold-177",
+          "xy-fold-034",
+          "xy-fold-153",
+          "xy-fold-086",
+          "xy-fold-099",
+          "xy-fold-169",
+          "xy-fold-076",
+          "xy-fold-080",
+          "xy-fold-165",
+          "xy-fold-121",
+          "xy-fold-011",
+          "xy-fold-116",
+          "xy-fold-132",
+          "xy-fold-107",
+          "xy-fold-018",
+          "xy-fold-125",
+          "xy-fold-083",
+          "xy-fold-113",
+          "xy-fold-136",
+          "xy-fold-164",
+          "xy-fold-007",
+          "xy-fold-146",
+          "xy-fold-158",
+          "xy-fold-045",
+          "xy-fold-066",
+          "xy-fold-123",
+          "xy-fold-019",
+          "xy-fold-057",
+          "xy-fold-128",
+          "xy-fold-031",
+          "xy-fold-170",
+          "xy-fold-105",
+          "xy-fold-157",
+          "xy-fold-137",
+          "xy-fold-041",
+          "xy-fold-038",
+          "xy-fold-043",
+          "xy-fold-156",
+          "xy-fold-014",
+          "xy-fold-050",
+          "xy-fold-055",
+          "xy-fold-067",
+          "xy-fold-172",
+          "xy-fold-035",
+          "xy-fold-145",
+          "xy-fold-017",
+          "xy-fold-112",
+          "xy-fold-090",
+          "xy-fold-010",
+          "xy-fold-094",
+          "xy-fold-029",
+          "xy-fold-133",
+          "xy-fold-126",
+          "xy-fold-108",
+          "xy-fold-087",
+          "xy-fold-174",
+          "xy-fold-140",
+          "xy-fold-073",
+          "xy-fold-064",
+          "xy-fold-159",
+          "xy-fold-027",
+          "xy-fold-117",
+          "xy-fold-095",
+          "xy-fold-016",
+          "xy-fold-053",
+          "xy-fold-061",
+          "xy-fold-022",
+          "xy-fold-082",
+          "xy-fold-032",
+          "xy-fold-020",
+          "xy-fold-138",
+          "xy-fold-078",
+          "xy-fold-175",
+          "xy-fold-178",
+          "xy-fold-037",
+          "xy-fold-106",
+          "xy-fold-109"
+        ],
+        "holdout_rows": 36,
+        "holdout_ids": [
+          "xy-fold-098",
+          "xy-fold-005",
+          "xy-fold-004",
+          "xy-fold-049",
+          "xy-fold-060",
+          "xy-fold-163",
+          "xy-fold-046",
+          "xy-fold-065",
+          "xy-fold-068",
+          "xy-fold-122",
+          "xy-fold-063",
+          "xy-fold-071",
+          "xy-fold-089",
+          "xy-fold-120",
+          "xy-fold-149",
+          "xy-fold-100",
+          "xy-fold-139",
+          "xy-fold-072",
+          "xy-fold-025",
+          "xy-fold-081",
+          "xy-fold-048",
+          "xy-fold-056",
+          "xy-fold-142",
+          "xy-fold-079",
+          "xy-fold-077",
+          "xy-fold-036",
+          "xy-fold-160",
+          "xy-fold-129",
+          "xy-fold-148",
+          "xy-fold-058",
+          "xy-fold-015",
+          "xy-fold-084",
+          "xy-fold-168",
+          "xy-fold-141",
+          "xy-fold-002",
+          "xy-fold-092"
+        ],
+        "holdout_removed_ids": [],
+        "holdout_supported_share": 1.0,
+        "holdout_supported_share_raw": 1.0,
+        "holdout_supported_share_remaining": 1.0,
+        "optics_fit_noise_share": 0.035461,
+        "extracted_families": 3,
+        "families": [
+          {
+            "fold_family": "F1",
+            "optics_label": 2,
+            "fit_members": 55,
+            "radius": 0.116335,
+            "radius_raw": 0.1163348380235174,
+            "exemplar_id": "xy-fold-032",
+            "span_median_mm": 209.875
+          },
+          {
+            "fold_family": "F2",
+            "optics_label": 1,
+            "fit_members": 36,
+            "radius": 0.302826,
+            "radius_raw": 0.302825648816352,
+            "exemplar_id": "xy-fold-157",
+            "span_median_mm": 281.3995
+          },
+          {
+            "fold_family": "F3",
+            "optics_label": 0,
+            "fit_members": 45,
+            "radius": 0.569721,
+            "radius_raw": 0.5697212240586066,
+            "exemplar_id": "xy-fold-067",
+            "span_median_mm": 396.536
+          }
+        ],
+        "assignment": {
+          "xy-fold-001": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.315955,
+            "support_ratio_raw": 0.3159553215970626
+          },
+          "xy-fold-002": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.233394,
+            "support_ratio_raw": 0.2333936872486407
+          },
+          "xy-fold-003": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-004": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.165563,
+            "support_ratio_raw": 0.16556265789006788
+          },
+          "xy-fold-005": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.320288,
+            "support_ratio_raw": 0.32028800764325843
+          },
+          "xy-fold-006": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-007": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-008": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.116118,
+            "support_ratio_raw": 0.11611773894051589
+          },
+          "xy-fold-009": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.515315,
+            "support_ratio_raw": 0.5153148309573483
+          },
+          "xy-fold-010": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-011": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-012": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-013": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-014": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-015": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.149743,
+            "support_ratio_raw": 0.14974331803061564
+          },
+          "xy-fold-016": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-017": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-018": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-019": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-020": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-021": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-022": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-023": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-024": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-025": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.374327,
+            "support_ratio_raw": 0.3743270373365897
+          },
+          "xy-fold-026": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-027": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-028": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-029": {
+            "fold_family": "unassigned",
+            "closest_family": "F3",
+            "support_ratio": 1.787891,
+            "support_ratio_raw": 1.7878905996242493
+          },
+          "xy-fold-030": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-031": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-032": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-033": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-034": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-035": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-036": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.278823,
+            "support_ratio_raw": 0.2788231985076627
+          },
+          "xy-fold-037": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-038": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-039": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-040": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-041": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-042": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-043": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-044": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-045": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-046": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.245702,
+            "support_ratio_raw": 0.2457020197352702
+          },
+          "xy-fold-047": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-048": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.234546,
+            "support_ratio_raw": 0.2345459637105467
+          },
+          "xy-fold-049": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.336417,
+            "support_ratio_raw": 0.3364167649264978
+          },
+          "xy-fold-050": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-051": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-052": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-053": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-054": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-055": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-056": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.186795,
+            "support_ratio_raw": 0.18679531511823885
+          },
+          "xy-fold-057": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-058": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.291062,
+            "support_ratio_raw": 0.2910620955195083
+          },
+          "xy-fold-059": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-060": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.123942,
+            "support_ratio_raw": 0.12394235039307408
+          },
+          "xy-fold-061": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-062": {
+            "fold_family": "unassigned",
+            "closest_family": "F3",
+            "support_ratio": 1.789249,
+            "support_ratio_raw": 1.789248771806354
+          },
+          "xy-fold-063": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.214248,
+            "support_ratio_raw": 0.21424764818147357
+          },
+          "xy-fold-064": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-065": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.25087,
+            "support_ratio_raw": 0.2508702856857645
+          },
+          "xy-fold-066": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-067": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-068": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.24104,
+            "support_ratio_raw": 0.24104020420392894
+          },
+          "xy-fold-069": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-070": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-071": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.283062,
+            "support_ratio_raw": 0.28306240994466686
+          },
+          "xy-fold-072": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.234774,
+            "support_ratio_raw": 0.23477375227351013
+          },
+          "xy-fold-073": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-074": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-075": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-076": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-077": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.110684,
+            "support_ratio_raw": 0.11068380879546987
+          },
+          "xy-fold-078": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-079": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.492632,
+            "support_ratio_raw": 0.4926320654774297
+          },
+          "xy-fold-080": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-081": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.252116,
+            "support_ratio_raw": 0.25211579620209185
+          },
+          "xy-fold-082": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-083": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-084": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.178018,
+            "support_ratio_raw": 0.17801818242203443
+          },
+          "xy-fold-085": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-086": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-087": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-088": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-089": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.230636,
+            "support_ratio_raw": 0.23063577979594865
+          },
+          "xy-fold-090": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-091": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-092": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.178449,
+            "support_ratio_raw": 0.1784494348930339
+          },
+          "xy-fold-093": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-094": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-095": {
+            "fold_family": "unassigned",
+            "closest_family": "F3",
+            "support_ratio": 1.970891,
+            "support_ratio_raw": 1.9708906056599964
+          },
+          "xy-fold-096": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-097": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-098": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.12718,
+            "support_ratio_raw": 0.12717972908616007
+          },
+          "xy-fold-099": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-100": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.257638,
+            "support_ratio_raw": 0.2576378151266589
+          },
+          "xy-fold-101": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-102": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-103": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-104": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-105": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-106": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-107": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-108": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-109": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-110": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-111": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-112": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-113": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-114": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-115": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-116": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-117": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-118": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-119": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-120": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.232769,
+            "support_ratio_raw": 0.2327688112427856
+          },
+          "xy-fold-121": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-122": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.135325,
+            "support_ratio_raw": 0.1353248276042794
+          },
+          "xy-fold-123": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-124": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-125": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-126": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-127": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-128": {
+            "fold_family": "unassigned",
+            "closest_family": "F3",
+            "support_ratio": 1.547916,
+            "support_ratio_raw": 1.5479155212081948
+          },
+          "xy-fold-129": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.247468,
+            "support_ratio_raw": 0.24746800792558496
+          },
+          "xy-fold-130": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-131": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-132": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-133": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-134": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-135": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-136": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-137": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-138": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-139": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.399032,
+            "support_ratio_raw": 0.3990324669786661
+          },
+          "xy-fold-140": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-141": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.587944,
+            "support_ratio_raw": 0.5879440071100761
+          },
+          "xy-fold-142": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.243763,
+            "support_ratio_raw": 0.24376280785598609
+          },
+          "xy-fold-143": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-144": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-145": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-146": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-147": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-148": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.381082,
+            "support_ratio_raw": 0.38108171044119726
+          },
+          "xy-fold-149": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.22778,
+            "support_ratio_raw": 0.22778047119098485
+          },
+          "xy-fold-150": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-151": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-152": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-153": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-154": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-155": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-156": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-157": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-158": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-159": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-160": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.137262,
+            "support_ratio_raw": 0.13726204834617503
+          },
+          "xy-fold-161": {
+            "fold_family": "unassigned",
+            "closest_family": "F3",
+            "support_ratio": 2.05733,
+            "support_ratio_raw": 2.0573299566603414
+          },
+          "xy-fold-162": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-163": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.144345,
+            "support_ratio_raw": 0.14434462173020185
+          },
+          "xy-fold-164": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-165": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-166": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-167": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-168": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.130416,
+            "support_ratio_raw": 0.13041571835574767
+          },
+          "xy-fold-169": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-170": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-171": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-172": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-173": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-174": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-175": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-176": {
+            "fold_family": "F2",
+            "closest_family": "F2",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-177": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-178": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-179": {
+            "fold_family": "F1",
+            "closest_family": "F1",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          },
+          "xy-fold-180": {
+            "fold_family": "F3",
+            "closest_family": "F3",
+            "support_ratio": 0.0,
+            "support_ratio_raw": 0.0
+          }
+        }
+      }
+    },
+    "resolution": {
+      "mode": "repaired_joint",
+      "assignment": {
+        "LY-20261202-01": {
+          "XY-1": "xy-fold-001",
+          "XY-2": "xy-fold-104"
+        },
+        "LY-20261202-02": {
+          "XY-3": "xy-fold-009",
+          "XY-2": "xy-fold-008"
+        }
+      },
+      "check": {
+        "qualified": true,
+        "reasons": [],
+        "duplicate_pieces": [],
+        "gate_metric": "holdout_supported_share",
+        "gate_threshold": 0.7,
+        "gate_observed": 1.0,
+        "gate_passed": true,
+        "pair_checks": [
+          {
+            "order_id": "LY-20261202-01",
+            "series_pair": [
+              "XY-1",
+              "XY-2"
+            ],
+            "pieces": [
+              {
+                "series": "XY-1",
+                "piece_id": "xy-fold-001",
+                "fold_family": "F3",
+                "closest_family": "F3",
+                "support_ratio": 0.308589,
+                "support_ratio_raw": 0.3085888790415744
+              },
+              {
+                "series": "XY-2",
+                "piece_id": "xy-fold-104",
+                "fold_family": "F3",
+                "closest_family": "F3",
+                "support_ratio": 0.196277,
+                "support_ratio_raw": 0.1962767665073383
+              }
+            ],
+            "family_a": "F3",
+            "family_b": "F3",
+            "same_family": true
+          },
+          {
+            "order_id": "LY-20261202-02",
+            "series_pair": [
+              "XY-2",
+              "XY-3"
+            ],
+            "pieces": [
+              {
+                "series": "XY-2",
+                "piece_id": "xy-fold-008",
+                "fold_family": "F1",
+                "closest_family": "F1",
+                "support_ratio": 0.118276,
+                "support_ratio_raw": 0.11827617512282528
+              },
+              {
+                "series": "XY-3",
+                "piece_id": "xy-fold-009",
+                "fold_family": "F1",
+                "closest_family": "F1",
+                "support_ratio": 0.515158,
+                "support_ratio_raw": 0.515157803525629
+              }
+            ],
+            "family_a": "F1",
+            "family_b": "F1",
+            "same_family": true
+          }
+        ],
+        "recluster": {
+          "rule_version": "pickup-recluster-v1",
+          "xi": 0.07,
+          "seed": 21663,
+          "min_neighbors": 7,
+          "reachability_ceiling": 0.85,
+          "removed_ids": [
+            "xy-fold-001",
+            "xy-fold-008",
+            "xy-fold-009",
+            "xy-fold-104"
+          ],
+          "reference_rows": 144,
+          "reference_ids": [
+            "xy-fold-097",
+            "xy-fold-033",
+            "xy-fold-110",
+            "xy-fold-167",
+            "xy-fold-042",
+            "xy-fold-101",
+            "xy-fold-119",
+            "xy-fold-051",
+            "xy-fold-155",
+            "xy-fold-135",
+            "xy-fold-088",
+            "xy-fold-062",
+            "xy-fold-096",
+            "xy-fold-044",
+            "xy-fold-173",
+            "xy-fold-040",
+            "xy-fold-052",
+            "xy-fold-054",
+            "xy-fold-003",
+            "xy-fold-171",
+            "xy-fold-111",
+            "xy-fold-143",
+            "xy-fold-144",
+            "xy-fold-152",
+            "xy-fold-085",
+            "xy-fold-131",
+            "xy-fold-026",
+            "xy-fold-176",
+            "xy-fold-013",
+            "xy-fold-150",
+            "xy-fold-147",
+            "xy-fold-021",
+            "xy-fold-009",
+            "xy-fold-093",
+            "xy-fold-012",
+            "xy-fold-069",
+            "xy-fold-151",
+            "xy-fold-074",
+            "xy-fold-047",
+            "xy-fold-154",
+            "xy-fold-075",
+            "xy-fold-024",
+            "xy-fold-162",
+            "xy-fold-180",
+            "xy-fold-104",
+            "xy-fold-127",
+            "xy-fold-091",
+            "xy-fold-030",
+            "xy-fold-130",
+            "xy-fold-166",
+            "xy-fold-103",
+            "xy-fold-059",
+            "xy-fold-118",
+            "xy-fold-102",
+            "xy-fold-161",
+            "xy-fold-039",
+            "xy-fold-028",
+            "xy-fold-023",
+            "xy-fold-124",
+            "xy-fold-114",
+            "xy-fold-070",
+            "xy-fold-134",
+            "xy-fold-179",
+            "xy-fold-115",
+            "xy-fold-006",
+            "xy-fold-177",
+            "xy-fold-034",
+            "xy-fold-153",
+            "xy-fold-008",
+            "xy-fold-086",
+            "xy-fold-099",
+            "xy-fold-169",
+            "xy-fold-076",
+            "xy-fold-080",
+            "xy-fold-165",
+            "xy-fold-121",
+            "xy-fold-011",
+            "xy-fold-116",
+            "xy-fold-132",
+            "xy-fold-107",
+            "xy-fold-018",
+            "xy-fold-125",
+            "xy-fold-083",
+            "xy-fold-113",
+            "xy-fold-136",
+            "xy-fold-164",
+            "xy-fold-007",
+            "xy-fold-146",
+            "xy-fold-158",
+            "xy-fold-045",
+            "xy-fold-066",
+            "xy-fold-123",
+            "xy-fold-019",
+            "xy-fold-057",
+            "xy-fold-128",
+            "xy-fold-031",
+            "xy-fold-170",
+            "xy-fold-105",
+            "xy-fold-157",
+            "xy-fold-137",
+            "xy-fold-041",
+            "xy-fold-038",
+            "xy-fold-043",
+            "xy-fold-156",
+            "xy-fold-014",
+            "xy-fold-050",
+            "xy-fold-055",
+            "xy-fold-067",
+            "xy-fold-172",
+            "xy-fold-035",
+            "xy-fold-145",
+            "xy-fold-017",
+            "xy-fold-112",
+            "xy-fold-090",
+            "xy-fold-010",
+            "xy-fold-094",
+            "xy-fold-029",
+            "xy-fold-133",
+            "xy-fold-126",
+            "xy-fold-108",
+            "xy-fold-087",
+            "xy-fold-174",
+            "xy-fold-140",
+            "xy-fold-073",
+            "xy-fold-064",
+            "xy-fold-159",
+            "xy-fold-027",
+            "xy-fold-117",
+            "xy-fold-095",
+            "xy-fold-016",
+            "xy-fold-053",
+            "xy-fold-061",
+            "xy-fold-022",
+            "xy-fold-082",
+            "xy-fold-032",
+            "xy-fold-020",
+            "xy-fold-138",
+            "xy-fold-001",
+            "xy-fold-078",
+            "xy-fold-175",
+            "xy-fold-178",
+            "xy-fold-037",
+            "xy-fold-106",
+            "xy-fold-109"
+          ],
+          "fit_rows_after_removal": 140,
+          "fit_ids_after_removal": [
+            "xy-fold-097",
+            "xy-fold-033",
+            "xy-fold-110",
+            "xy-fold-167",
+            "xy-fold-042",
+            "xy-fold-101",
+            "xy-fold-119",
+            "xy-fold-051",
+            "xy-fold-155",
+            "xy-fold-135",
+            "xy-fold-088",
+            "xy-fold-062",
+            "xy-fold-096",
+            "xy-fold-044",
+            "xy-fold-173",
+            "xy-fold-040",
+            "xy-fold-052",
+            "xy-fold-054",
+            "xy-fold-003",
+            "xy-fold-171",
+            "xy-fold-111",
+            "xy-fold-143",
+            "xy-fold-144",
+            "xy-fold-152",
+            "xy-fold-085",
+            "xy-fold-131",
+            "xy-fold-026",
+            "xy-fold-176",
+            "xy-fold-013",
+            "xy-fold-150",
+            "xy-fold-147",
+            "xy-fold-021",
+            "xy-fold-093",
+            "xy-fold-012",
+            "xy-fold-069",
+            "xy-fold-151",
+            "xy-fold-074",
+            "xy-fold-047",
+            "xy-fold-154",
+            "xy-fold-075",
+            "xy-fold-024",
+            "xy-fold-162",
+            "xy-fold-180",
+            "xy-fold-127",
+            "xy-fold-091",
+            "xy-fold-030",
+            "xy-fold-130",
+            "xy-fold-166",
+            "xy-fold-103",
+            "xy-fold-059",
+            "xy-fold-118",
+            "xy-fold-102",
+            "xy-fold-161",
+            "xy-fold-039",
+            "xy-fold-028",
+            "xy-fold-023",
+            "xy-fold-124",
+            "xy-fold-114",
+            "xy-fold-070",
+            "xy-fold-134",
+            "xy-fold-179",
+            "xy-fold-115",
+            "xy-fold-006",
+            "xy-fold-177",
+            "xy-fold-034",
+            "xy-fold-153",
+            "xy-fold-086",
+            "xy-fold-099",
+            "xy-fold-169",
+            "xy-fold-076",
+            "xy-fold-080",
+            "xy-fold-165",
+            "xy-fold-121",
+            "xy-fold-011",
+            "xy-fold-116",
+            "xy-fold-132",
+            "xy-fold-107",
+            "xy-fold-018",
+            "xy-fold-125",
+            "xy-fold-083",
+            "xy-fold-113",
+            "xy-fold-136",
+            "xy-fold-164",
+            "xy-fold-007",
+            "xy-fold-146",
+            "xy-fold-158",
+            "xy-fold-045",
+            "xy-fold-066",
+            "xy-fold-123",
+            "xy-fold-019",
+            "xy-fold-057",
+            "xy-fold-128",
+            "xy-fold-031",
+            "xy-fold-170",
+            "xy-fold-105",
+            "xy-fold-157",
+            "xy-fold-137",
+            "xy-fold-041",
+            "xy-fold-038",
+            "xy-fold-043",
+            "xy-fold-156",
+            "xy-fold-014",
+            "xy-fold-050",
+            "xy-fold-055",
+            "xy-fold-067",
+            "xy-fold-172",
+            "xy-fold-035",
+            "xy-fold-145",
+            "xy-fold-017",
+            "xy-fold-112",
+            "xy-fold-090",
+            "xy-fold-010",
+            "xy-fold-094",
+            "xy-fold-029",
+            "xy-fold-133",
+            "xy-fold-126",
+            "xy-fold-108",
+            "xy-fold-087",
+            "xy-fold-174",
+            "xy-fold-140",
+            "xy-fold-073",
+            "xy-fold-064",
+            "xy-fold-159",
+            "xy-fold-027",
+            "xy-fold-117",
+            "xy-fold-095",
+            "xy-fold-016",
+            "xy-fold-053",
+            "xy-fold-061",
+            "xy-fold-022",
+            "xy-fold-082",
+            "xy-fold-032",
+            "xy-fold-020",
+            "xy-fold-138",
+            "xy-fold-078",
+            "xy-fold-175",
+            "xy-fold-178",
+            "xy-fold-037",
+            "xy-fold-106",
+            "xy-fold-109"
+          ],
+          "holdout_rows": 36,
+          "holdout_ids": [
+            "xy-fold-098",
+            "xy-fold-005",
+            "xy-fold-004",
+            "xy-fold-049",
+            "xy-fold-060",
+            "xy-fold-163",
+            "xy-fold-046",
+            "xy-fold-065",
+            "xy-fold-068",
+            "xy-fold-122",
+            "xy-fold-063",
+            "xy-fold-071",
+            "xy-fold-089",
+            "xy-fold-120",
+            "xy-fold-149",
+            "xy-fold-100",
+            "xy-fold-139",
+            "xy-fold-072",
+            "xy-fold-025",
+            "xy-fold-081",
+            "xy-fold-048",
+            "xy-fold-056",
+            "xy-fold-142",
+            "xy-fold-079",
+            "xy-fold-077",
+            "xy-fold-036",
+            "xy-fold-160",
+            "xy-fold-129",
+            "xy-fold-148",
+            "xy-fold-058",
+            "xy-fold-015",
+            "xy-fold-084",
+            "xy-fold-168",
+            "xy-fold-141",
+            "xy-fold-002",
+            "xy-fold-092"
+          ],
+          "holdout_removed_ids": [],
+          "holdout_supported_share": 1.0,
+          "holdout_supported_share_raw": 1.0,
+          "holdout_supported_share_remaining": 1.0,
+          "optics_fit_noise_share": 0.035714,
+          "extracted_families": 3,
+          "families": [
+            {
+              "fold_family": "F1",
+              "optics_label": 2,
+              "fit_members": 55,
+              "radius": 0.116547,
+              "radius_raw": 0.11654674679048757,
+              "exemplar_id": "xy-fold-032",
+              "span_median_mm": 209.875
+            },
+            {
+              "fold_family": "F2",
+              "optics_label": 1,
+              "fit_members": 36,
+              "radius": 0.30726,
+              "radius_raw": 0.30726014018392855,
+              "exemplar_id": "xy-fold-157",
+              "span_median_mm": 281.3995
+            },
+            {
+              "fold_family": "F3",
+              "optics_label": 0,
+              "fit_members": 44,
+              "radius": 0.596055,
+              "radius_raw": 0.596055457949456,
+              "exemplar_id": "xy-fold-067",
+              "span_median_mm": 397.1165
+            }
+          ],
+          "assignment": {
+            "xy-fold-001": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.308589,
+              "support_ratio_raw": 0.3085888790415744
+            },
+            "xy-fold-002": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.23326,
+              "support_ratio_raw": 0.2332597727379189
+            },
+            "xy-fold-003": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-004": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.165405,
+              "support_ratio_raw": 0.16540549663825707
+            },
+            "xy-fold-005": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.323097,
+              "support_ratio_raw": 0.32309670419483216
+            },
+            "xy-fold-006": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-007": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-008": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.118276,
+              "support_ratio_raw": 0.11827617512282528
+            },
+            "xy-fold-009": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.515158,
+              "support_ratio_raw": 0.515157803525629
+            },
+            "xy-fold-010": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-011": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-012": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-013": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-014": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-015": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.151043,
+              "support_ratio_raw": 0.15104309818739953
+            },
+            "xy-fold-016": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-017": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-018": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-019": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-020": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-021": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-022": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-023": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-024": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-025": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.36602,
+              "support_ratio_raw": 0.36602010907062826
+            },
+            "xy-fold-026": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-027": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-028": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-029": {
+              "fold_family": "unassigned",
+              "closest_family": "F3",
+              "support_ratio": 1.716656,
+              "support_ratio_raw": 1.716655922335918
+            },
+            "xy-fold-030": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-031": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-032": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-033": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-034": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-035": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-036": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.276754,
+              "support_ratio_raw": 0.2767537161479357
+            },
+            "xy-fold-037": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-038": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-039": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-040": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-041": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-042": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-043": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-044": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-045": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-046": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.237328,
+              "support_ratio_raw": 0.23732814077336184
+            },
+            "xy-fold-047": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-048": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.235526,
+              "support_ratio_raw": 0.23552600672269705
+            },
+            "xy-fold-049": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.338862,
+              "support_ratio_raw": 0.3388615655257943
+            },
+            "xy-fold-050": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-051": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-052": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-053": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-054": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-055": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-056": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.188248,
+              "support_ratio_raw": 0.18824790926871673
+            },
+            "xy-fold-057": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-058": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.292283,
+              "support_ratio_raw": 0.2922830161442651
+            },
+            "xy-fold-059": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-060": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.118299,
+              "support_ratio_raw": 0.1182990324274206
+            },
+            "xy-fold-061": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-062": {
+              "fold_family": "unassigned",
+              "closest_family": "F3",
+              "support_ratio": 1.718059,
+              "support_ratio_raw": 1.7180592547592466
+            },
+            "xy-fold-063": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.213083,
+              "support_ratio_raw": 0.2130828464636545
+            },
+            "xy-fold-064": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-065": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.240392,
+              "support_ratio_raw": 0.24039193290523048
+            },
+            "xy-fold-066": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-067": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-068": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.323105,
+              "support_ratio_raw": 0.32310481760332926
+            },
+            "xy-fold-069": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-070": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-071": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.28286,
+              "support_ratio_raw": 0.28286010020638874
+            },
+            "xy-fold-072": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.229375,
+              "support_ratio_raw": 0.22937510758693186
+            },
+            "xy-fold-073": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-074": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-075": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-076": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-077": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.110077,
+              "support_ratio_raw": 0.11007743540330128
+            },
+            "xy-fold-078": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-079": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.485325,
+              "support_ratio_raw": 0.48532542893533215
+            },
+            "xy-fold-080": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-081": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.253882,
+              "support_ratio_raw": 0.2538822596342472
+            },
+            "xy-fold-082": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-083": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-084": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.17778,
+              "support_ratio_raw": 0.17777982977154205
+            },
+            "xy-fold-085": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-086": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-087": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-088": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-089": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.235458,
+              "support_ratio_raw": 0.23545766923446937
+            },
+            "xy-fold-090": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-091": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-092": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.174453,
+              "support_ratio_raw": 0.1744531120076517
+            },
+            "xy-fold-093": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-094": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-095": {
+              "fold_family": "unassigned",
+              "closest_family": "F3",
+              "support_ratio": 1.893099,
+              "support_ratio_raw": 1.8930987326938309
+            },
+            "xy-fold-096": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-097": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-098": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.126899,
+              "support_ratio_raw": 0.12689907603493453
+            },
+            "xy-fold-099": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-100": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.258574,
+              "support_ratio_raw": 0.258574349573721
+            },
+            "xy-fold-101": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-102": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-103": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-104": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.196277,
+              "support_ratio_raw": 0.1962767665073383
+            },
+            "xy-fold-105": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-106": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-107": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-108": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-109": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-110": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-111": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-112": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-113": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-114": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-115": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-116": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-117": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-118": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-119": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-120": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.230239,
+              "support_ratio_raw": 0.2302391411084118
+            },
+            "xy-fold-121": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-122": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.131047,
+              "support_ratio_raw": 0.1310465211623316
+            },
+            "xy-fold-123": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-124": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-125": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-126": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-127": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-128": {
+              "fold_family": "unassigned",
+              "closest_family": "F3",
+              "support_ratio": 1.489099,
+              "support_ratio_raw": 1.4890993389316416
+            },
+            "xy-fold-129": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.236415,
+              "support_ratio_raw": 0.23641451833546984
+            },
+            "xy-fold-130": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-131": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-132": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-133": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-134": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-135": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-136": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-137": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-138": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-139": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.405922,
+              "support_ratio_raw": 0.40592151696938217
+            },
+            "xy-fold-140": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-141": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.56517,
+              "support_ratio_raw": 0.5651696588669757
+            },
+            "xy-fold-142": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.236827,
+              "support_ratio_raw": 0.23682731295416362
+            },
+            "xy-fold-143": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-144": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-145": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-146": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-147": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-148": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.368723,
+              "support_ratio_raw": 0.36872273933570837
+            },
+            "xy-fold-149": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.232256,
+              "support_ratio_raw": 0.23225561355807628
+            },
+            "xy-fold-150": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-151": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-152": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-153": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-154": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-155": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-156": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-157": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-158": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-159": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-160": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.139513,
+              "support_ratio_raw": 0.13951303668993964
+            },
+            "xy-fold-161": {
+              "fold_family": "unassigned",
+              "closest_family": "F3",
+              "support_ratio": 1.970754,
+              "support_ratio_raw": 1.9707536038612696
+            },
+            "xy-fold-162": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-163": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.146443,
+              "support_ratio_raw": 0.14644257364044816
+            },
+            "xy-fold-164": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-165": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-166": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-167": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-168": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.130632,
+              "support_ratio_raw": 0.13063194654908608
+            },
+            "xy-fold-169": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-170": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-171": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-172": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-173": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-174": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-175": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-176": {
+              "fold_family": "F2",
+              "closest_family": "F2",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-177": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-178": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-179": {
+              "fold_family": "F1",
+              "closest_family": "F1",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            },
+            "xy-fold-180": {
+              "fold_family": "F3",
+              "closest_family": "F3",
+              "support_ratio": 0.0,
+              "support_ratio_raw": 0.0
+            }
+          }
+        }
+      },
+      "search": {
+        "candidate_scope": "original_fit_group",
+        "free_slots": [
+          {
+            "order_id": "LY-20261202-01",
+            "series": "XY-2"
+          },
+          {
+            "order_id": "LY-20261202-02",
+            "series": "XY-2"
+          }
+        ],
+        "candidate_counts": {
+          "LY-20261202-01|XY-2": 24,
+          "LY-20261202-02|XY-2": 24
+        },
+        "combinations_evaluated": 576,
+        "feasible_configurations": 46,
+        "objective": "minimize sum of post-removal support ratios, then lexicographic sorted piece ids"
+      },
+      "repair_score": 1.1383,
+      "priority": null
+    }
+  }
+}

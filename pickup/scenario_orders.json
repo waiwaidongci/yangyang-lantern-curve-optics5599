@@ -1,0 +1,64 @@
+{
+  "scenario": "拼接工位两单并发领样回读（S12 同批纸样）",
+  "station": "弦月社区活动站-纸灯罩拼接工位",
+  "batch_file": "xianyue-paperfold-S12.csv",
+  "batch_source": "backend/src/domain/fixture.py:sample_rows()（SEED_DEMO 首次装载的同一确定性合成观测）",
+  "shift_date": "2026-12-02",
+  "approved_parameters": {
+    "xi": 0.07,
+    "note": "沿用已获批运行参数：contract.Parameters 默认 xi=0.07；OPTICS min_samples=7、max_eps=0.85、xi 提取、半径=核心距离 0.9 分位*1.45（下限 0.075）均与 domain/algorithm.py 一致"
+  },
+  "gate_threshold": 0.7,
+  "gate_metric": "holdout_supported_share",
+  "candidate_scope": "original_fit_group",
+  "candidate_scope_note": "每单各领一张拟合样：重配候选限原确定性参考拟合组（144 行）内同系列样片；已领/拟领 4 片全部从该组移出后重分群。原留出留样（36 行）只做归族率验算，不作领片候选。",
+  "gate_note": "原门槛为审核放行门槛 holdout_supported_share >= 0.70（domain/decision.py RULE）；重分群后原留样（同一 36 行留出集）归族率仍须达标才发",
+  "orders": [
+    {
+      "order_id": "LY-20261202-01",
+      "sequence": 1,
+      "registered_at": "2026-12-02T08:40:05+08:00",
+      "series_pair": ["XY-1", "XY-2"],
+      "original_picks": {
+        "XY-1": "xy-fold-001",
+        "XY-2": "xy-fold-008"
+      },
+      "already_collected": {
+        "XY-1": "xy-fold-001"
+      },
+      "collection_request_key": "LY-20261202-01:XY-1:collect",
+      "note": "登记在先；XY-1 槽 xy-fold-001 已领回工位（试拼用坏），按规则锁定不换；XY-2 槽为原配法拟领 xy-fold-008"
+    },
+    {
+      "order_id": "LY-20261202-02",
+      "sequence": 2,
+      "registered_at": "2026-12-02T08:40:07+08:00",
+      "series_pair": ["XY-2", "XY-3"],
+      "original_picks": {
+        "XY-2": "xy-fold-008",
+        "XY-3": "xy-fold-009"
+      },
+      "already_collected": {
+        "XY-3": "xy-fold-009"
+      },
+      "collection_request_key": "LY-20261202-02:XY-3:collect",
+      "note": "登记在后；XY-3 槽 xy-fold-009 已领锁定；XY-2 槽原配法同样指向 xy-fold-008，与首单撞同一张纸样"
+    }
+  ],
+  "ledger_drill": {
+    "retry_calls_per_key": 2,
+    "retry_at_base": "2026-12-02T08:42:0",
+    "new_pick_keys": {
+      "LY-20261202-01:XY-2": "LY-20261202-01:XY-2:pick",
+      "LY-20261202-02:XY-2": "LY-20261202-02:XY-2:pick"
+    },
+    "stale_duplicate_claim": {
+      "request_key": "LY-20261202-01:XY-2:stale-original-008",
+      "order_id": "LY-20261202-01",
+      "series": "XY-2",
+      "piece_id": "xy-fold-008",
+      "at": "2026-12-02T08:43:10+08:00",
+      "expect": "rejected_piece_already_issued"
+    }
+  }
+}
